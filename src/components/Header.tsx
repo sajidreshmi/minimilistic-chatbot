@@ -1,17 +1,24 @@
 'use client';
 
 import React from 'react';
-import { Bot, Zap } from 'lucide-react';
+import { Bot, Zap, Plus } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { ThemeToggle } from './ThemeToggle';
+import { useChat } from '@/hooks/useChat';
 
 export function Header() {
+  const { createNewSession, currentSession } = useChat();
+
+  const handleNewChat = () => {
+    createNewSession();
+  };
+
   return (
     <motion.header
       initial={{ y: -50, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className="sticky top-0 z-50 glass-effect border-b border-neon-cyan-400/20 px-6 py-4"
+      className="sticky top-0 z-50 bg-white/80 dark:bg-white/5 backdrop-blur-md border-b border-gray-200 dark:border-neon-cyan-400/20 px-6 py-4"
     >
       <div className="flex items-center justify-between max-w-4xl mx-auto">
         {/* Logo and Title */}
@@ -44,8 +51,23 @@ export function Header() {
           </div>
         </div>
 
-        {/* Theme Toggle */}
-        <ThemeToggle />
+        {/* Controls */}
+        <div className="flex items-center space-x-3">
+          {/* New Chat Button */}
+          <motion.button
+            onClick={handleNewChat}
+            className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-blue-500 hover:bg-blue-600 dark:bg-gradient-to-br dark:from-neon-cyan-500 dark:to-neon-purple-500 dark:hover:from-neon-cyan-400 dark:hover:to-neon-purple-400 text-white text-sm font-medium transition-all duration-300 group"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            title="Start a new chat"
+          >
+            <Plus className="w-4 h-4 group-hover:rotate-90 transition-transform duration-300" />
+            <span className="hidden sm:inline">New Chat</span>
+          </motion.button>
+          
+          {/* Theme Toggle */}
+          <ThemeToggle />
+        </div>
       </div>
     </motion.header>
   );

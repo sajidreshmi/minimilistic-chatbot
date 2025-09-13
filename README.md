@@ -1,17 +1,19 @@
 # Futuristic Chatbot 🤖
 
-A modern, futuristic AI chatbot interface built with Next.js, TypeScript, and Tailwind CSS. Features conversation history, dark mode toggle, and a stunning cyber-punk inspired design.
+A modern, dual-themed AI chatbot interface built with Next.js, TypeScript, and Tailwind CSS. Features both Facebook-like clean styling in light mode and cyberpunk aesthetics in dark mode, with conversation history and seamless theme switching.
 
 ## Features ✨
 
-- 🎨 **Futuristic UI Design** - Cyberpunk-inspired interface with neon colors and glass morphism effects
-- 🌙 **Dark Mode Toggle** - Seamless theme switching with system preference detection
-- 💾 **Conversation History** - Persistent chat sessions stored in localStorage
-- 🚀 **Smooth Animations** - Powered by Framer Motion for delightful user interactions
-- 📱 **Responsive Design** - Works perfectly on desktop and mobile devices
-- 🔌 **Backend Ready** - Built-in API integration ready for your Python backend
-- ⚡ **TypeScript** - Fully typed for better development experience
-- 🎯 **Accessibility** - ARIA labels and keyboard navigation support
+- 🎨 **Dual Theme Design** - Facebook-like clean interface in light mode, cyberpunk aesthetics in dark mode
+- 🌙 **Smart Theme Toggle** - Automatic system preference detection with manual override
+- 💬 **Enhanced Chat Experience** - Larger user message bubbles and optimized readability
+- ➕ **New Chat Functionality** - Easy-to-access "New Chat" button in the header
+- 💾 **Persistent Sessions** - Chat history stored in localStorage with session management
+- 🚀 **Smooth Animations** - Powered by Framer Motion for delightful interactions
+- 📱 **Responsive Design** - Optimized for desktop, tablet, and mobile devices
+- 🔌 **Backend Ready** - Built-in Python backend integration with graceful fallback
+- ⚡ **TypeScript Strict** - Fully typed for enhanced development experience
+- 🎯 **Accessibility First** - ARIA labels, keyboard navigation, and screen reader support
 
 ## Tech Stack 🛠️
 
@@ -43,11 +45,11 @@ A modern, futuristic AI chatbot interface built with Next.js, TypeScript, and Ta
 ```
 src/
 ├── components/          # React components
-│   ├── ChatInterface.tsx    # Main chat interface
-│   ├── ChatInput.tsx        # Message input component
-│   ├── Header.tsx           # App header with branding
-│   ├── MessageBubble.tsx    # Individual message component
-│   └── ThemeToggle.tsx      # Dark/light mode toggle
+│   ├── ChatInterface.tsx    # Main chat interface with animated backgrounds
+│   ├── ChatInput.tsx        # Enhanced message input with Facebook-like styling
+│   ├── Header.tsx           # App header with New Chat button and theme toggle
+│   ├── MessageBubble.tsx    # Dual-themed message bubbles with larger user messages
+│   └── ThemeToggle.tsx      # Smart dark/light mode switcher
 ├── hooks/              # Custom React hooks
 │   ├── useChat.tsx          # Chat state management
 │   └── useTheme.tsx         # Theme management
@@ -114,47 +116,112 @@ The chatbot is ready to connect to your Python backend. Here's how:
 
 ## Features Deep Dive 🔍
 
-### Theme System
-- Automatic system preference detection
-- Persistent theme selection
-- Smooth transitions between light/dark modes
-- Custom color scheme with neon accents
+### Dual Theme System
+**Light Mode (Facebook-like):**
+- Clean white backgrounds with subtle gray borders
+- Blue user message bubbles with white text
+- Light gray bot message bubbles with dark text
+- Minimal, modern input styling
+- Facebook-blue accent colors and buttons
 
-### Chat System
-- Real-time message exchange
-- Session-based conversation history
-- Message timestamps and avatars
-- Loading states and error handling
-- Auto-scroll to latest messages
+**Dark Mode (Cyberpunk):**
+- Futuristic neon color schemes
+- Glass morphism effects and transparency
+- Animated background elements
+- Gradient buttons and neon borders
+- Cyberpunk-inspired animations
 
-### Animations
-- Entrance animations for messages
-- Hover effects on interactive elements
-- Loading spinners and pulse effects
-- Smooth page transitions
+### Enhanced Chat System
+- **Larger User Messages** - 90% width for better visibility (vs 80% for bot messages)
+- **Session Management** - Create new chats with dedicated button in header
+- **Auto-persistence** - All conversations saved to localStorage
+- **Message History** - Timestamps and sender avatars for each message
+- **Smart Fallback** - Works with or without backend connection
+- **Loading States** - Elegant typing indicators and animations
+- **Auto-scroll** - Smooth scrolling to latest messages
+
+### Advanced Animations
+- **Message Entrance** - Staggered animations for new messages
+- **Interactive Elements** - Scale and rotation effects on hover
+- **Background Motion** - Floating geometric shapes (dark mode)
+- **Smooth Transitions** - Theme switching and state changes
+- **Loading Indicators** - Rotating spinners and pulse effects
+
+## Usage 🛠️
+
+### Creating New Chats
+- Click the "New Chat" button in the header to start fresh conversations
+- Previous chats are automatically saved and can be accessed later
+- Each session maintains its own message history
+
+### Theme Switching
+- Use the theme toggle in the header to switch between light and dark modes
+- Light mode: Clean, Facebook-like interface
+- Dark mode: Futuristic cyberpunk aesthetics
+- System preference is automatically detected on first visit
+
+### Message Features
+- **User messages**: Larger bubbles (90% width) with blue background in light mode
+- **Bot messages**: Standard width (80%) with gray background in light mode
+- **Timestamps**: Displayed below each message with clock icon
+- **Auto-scroll**: Automatically scrolls to newest messages
 
 ## Customization 🎨
 
-### Colors
+### Theme Colors
 Edit the color scheme in `tailwind.config.js`:
 ```javascript
 colors: {
-  'cyber-dark': { /* dark theme colors */ },
-  'neon-cyan': { /* accent colors */ },
+  'cyber-dark': { /* Dark theme colors */ },
+  'cyber-light': { /* Light theme colors */ },
+  'neon-cyan': { /* Cyberpunk accent colors */ },
+  'neon-purple': { /* Secondary accent colors */ },
   // Add your custom colors
 }
 ```
 
+### Message Styling
+Customize message bubbles in `src/styles/globals.css`:
+```css
+.user-message {
+  /* Light mode: Facebook blue, Dark mode: Neon cyan */
+}
+
+.bot-message {
+  /* Light mode: Light gray, Dark mode: Dark with neon border */
+}
+```
+
 ### Animations
-Modify animations in the Tailwind config or component files using Framer Motion.
+Modify animations using Framer Motion in component files or Tailwind config for CSS animations.
 
 ## Development Commands 💻
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
+- `npm run dev` - Start development server (Next.js on port 3000)
+- `npm run build` - Build production bundle
 - `npm run start` - Start production server
 - `npm run lint` - Run ESLint
-- `npm run type-check` - Run TypeScript checks
+- `npm run type-check` - Run TypeScript type checking (strict mode)
+
+## Screenshots 📸
+
+### Light Mode (Facebook-like)
+- Clean, minimalist interface with blue user messages
+- Light gray bot messages for optimal readability
+- Modern input field with subtle borders
+- Familiar Facebook Messenger styling
+
+### Dark Mode (Cyberpunk)
+- Futuristic neon color schemes
+- Animated background elements
+- Glass morphism effects
+- Cyberpunk-inspired gradients and glows
+
+### Key Features
+- **New Chat Button** - Easily accessible in the header
+- **Dual Theme Support** - Seamless switching between themes
+- **Enhanced Message Bubbles** - Larger user messages, optimized bot messages
+- **Responsive Design** - Works on all screen sizes
 
 ## Browser Support 🌐
 
@@ -175,12 +242,26 @@ Modify animations in the Tailwind config or component files using Framer Motion.
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
+## Recent Updates ✨
+
+- **v2.0** - Added dual theme support with Facebook-like light mode
+- **Enhanced UX** - Larger user message bubbles and improved readability
+- **New Chat Feature** - Easy session management with header button
+- **Better Styling** - Clean input fields and modern button designs
+- **Improved Architecture** - Better TypeScript types and error handling
+
 ## Acknowledgments 🙏
 
-- Design inspired by cyberpunk and futuristic aesthetics
-- Built with modern React patterns and best practices
-- Optimized for performance and accessibility
+- **Design Inspiration**: Facebook Messenger (light mode) + Cyberpunk aesthetics (dark mode)
+- **Built with Modern Stack**: Next.js 14, TypeScript, Tailwind CSS, Framer Motion
+- **Optimized for**: Performance, accessibility, and user experience
+- **AI Integration Ready**: Seamless Python backend connection with fallback
 
 ---
 
-**Ready to chat with the future?** 🚀 Start the development server and explore the interface!
+**Experience the best of both worlds!** 🚀
+
+🌅 **Light Mode**: Clean, familiar Facebook-like interface  
+🌃 **Dark Mode**: Futuristic cyberpunk experience
+
+Start the development server and explore both themes!
